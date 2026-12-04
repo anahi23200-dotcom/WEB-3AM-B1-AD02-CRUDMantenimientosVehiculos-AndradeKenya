@@ -1,0 +1,223 @@
+/* ==========================================================================
+   ESTILOS VISUALES AD01 APLICADOS AL PROYECTO AD02 (ASP.NET CORE MVC)
+   ========================================================================== */
+
+:root {
+    --ad-primary: #0F172A;
+    --ad-secondary: #1E293B;
+    --ad-accent: #DC2626;
+    --ad-accent-hover: #B91C1C;
+    --ad-text-light: #F8FAFC;
+    --ad-text-muted: #64748B;
+    --ad-bg-light: #F8FAFC;
+    --ad-white: #FFFFFF;
+    --ad-border: #E2E8F0;
+    --ad-radius: 8px;
+    --ad-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --ad-transition: all 0.25s ease-in-out;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--ad-bg-light);
+    color: var(--ad-primary);
+}
+
+main {
+    flex: 1 0 auto;
+    padding-bottom: 48px;
+}
+
+/* Barra superior y pie de página con estética AD01 */
+header .navbar,
+.navbar-dark,
+footer.footer {
+    background-color: var(--ad-primary) !important;
+    color: var(--ad-text-light) !important;
+}
+
+    header .navbar .navbar-brand,
+    header .navbar .nav-link,
+    footer.footer,
+    footer.footer a {
+        color: var(--ad-text-light) !important;
+        transition: var(--ad-transition);
+    }
+
+        header .navbar .nav-link:hover,
+        footer.footer a:hover {
+            color: #FCA5A5 !important;
+        }
+
+/* Evita que el footer quede fijo o flotando sobre los botones del formulario */
+footer.footer {
+    position: static !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: 40px;
+    z-index: 1;
+}
+
+/* Botones principales y de acción en rojo AD01 */
+.btn-primary,
+.btn-ad-primary {
+    background-color: var(--ad-accent) !important;
+    border-color: var(--ad-accent) !important;
+    color: var(--ad-white) !important;
+    font-weight: 600;
+    border-radius: var(--ad-radius);
+    transition: var(--ad-transition);
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-ad-primary:hover {
+        background-color: var(--ad-accent-hover) !important;
+        border-color: var(--ad-accent-hover) !important;
+        color: var(--ad-white) !important;
+    }
+
+/* Tarjetas y formularios (sin forzar overflow: visible en tablas) */
+.card,
+.main-form {
+    background-color: var(--ad-white);
+    border-radius: var(--ad-radius);
+    box-shadow: var(--ad-shadow);
+    border: 1px solid var(--ad-border);
+    overflow: visible !important;
+}
+
+.card-body,
+.formulario-section,
+.form-actions {
+    overflow: visible !important;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 24px;
+    padding-bottom: 12px;
+}
+
+/* Listado / Tabla de mantenimientos */
+.table-responsive {
+    background-color: var(--ad-white);
+    border-radius: var(--ad-radius);
+    box-shadow: var(--ad-shadow);
+    border: 1px solid var(--ad-border);
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    width: 100%;
+}
+
+.table {
+    margin-bottom: 0;
+    min-width: 980px;
+}
+
+    .table thead.table-dark th {
+        background-color: var(--ad-primary) !important;
+        color: var(--ad-white) !important;
+        border-color: var(--ad-secondary) !important;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .table tbody td {
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+        /* Permitir salto de línea ordenado en Tipo de servicio (col 2) y Observaciones (col 7) */
+        .table tbody td:nth-child(2),
+        .table tbody td:nth-child(7) {
+            white-space: normal;
+            min-width: 160px;
+            max-width: 240px;
+        }
+
+        /* Asegurar que el estado seleccionado en la fila no se recorte */
+        .table tbody td form {
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+            .table tbody td form select.form-select,
+            .table tbody td form select.form-select-sm {
+                min-width: 140px;
+                width: auto;
+            }
+
+/* Campos de formulario y enfoque */
+.form-control:focus,
+.form-select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--ad-accent) !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+.required {
+    color: var(--ad-accent) !important;
+    font-weight: 700;
+}
+
+/* Alertas visuales */
+.alert-success {
+    background-color: #D1FAE5;
+    color: #065F46;
+    border-color: #34D399;
+    border-radius: var(--ad-radius);
+    font-weight: 600;
+}
+
+.alert-danger {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border-color: #F87171;
+    border-radius: var(--ad-radius);
+    font-weight: 600;
+}
+
+/* Empujar el footer al fondo cuando la vista tiene poco contenido */
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+}
+
+    /* Hace que el contenedor central crezca y empuje el footer hacia abajo */
+    body > .container,
+    body > main,
+    main.pb-3 {
+        flex: 1 0 auto !important;
+        width: 100%;
+    }
+
+footer.footer,
+footer {
+    flex-shrink: 0 !important;
+    margin-top: auto !important;
+}

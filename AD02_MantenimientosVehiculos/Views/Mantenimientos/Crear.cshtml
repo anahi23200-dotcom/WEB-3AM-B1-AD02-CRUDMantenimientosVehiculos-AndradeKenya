@@ -1,0 +1,76 @@
+﻿@model AD02_MantenimientosVehiculos.Models.Mantenimiento
+@{
+    ViewData["Title"] = "Registrar Mantenimiento";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="mb-4">Registrar Nuevo Mantenimiento</h2>
+
+                    <form asp-action="Crear" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="IdVehiculo" class="form-label">Vehículo (Placa)</label>
+                                <select asp-for="IdVehiculo" asp-items="ViewBag.Vehiculos" class="form-select">
+                                    <option value="">-- Seleccione un vehículo --</option>
+                                </select>
+                                <span asp-validation-for="IdVehiculo" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="IdTipoMantenimiento" class="form-label">Tipo de mantenimiento</label>
+                                <select asp-for="IdTipoMantenimiento" asp-items="ViewBag.TiposMantenimiento" class="form-select">
+                                    <option value="">-- Seleccione un tipo de servicio --</option>
+                                </select>
+                                <span asp-validation-for="IdTipoMantenimiento" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Fecha" class="form-label">Fecha</label>
+                                <input asp-for="Fecha" type="date" class="form-control" />
+                                <span asp-validation-for="Fecha" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Hora" class="form-label">Hora</label>
+                                <input asp-for="Hora" type="time" class="form-control" />
+                                <span asp-validation-for="Hora" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Kilometraje" class="form-label">Kilometraje</label>
+                                <input asp-for="Kilometraje" type="number" min="0" class="form-control" />
+                                <span asp-validation-for="Kilometraje" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Estado" class="form-label">Estado</label>
+                                <select asp-for="Estado" asp-items="ViewBag.Estados" class="form-select">
+                                    <option value="">-- Seleccione un estado --</option>
+                                </select>
+                                <span asp-validation-for="Estado" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Observaciones" class="form-label">Observaciones</label>
+                                <textarea asp-for="Observaciones" rows="3" class="form-control"></textarea>
+                                <span asp-validation-for="Observaciones" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-success">Guardar mantenimiento</button>
+                            <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

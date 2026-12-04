@@ -1,0 +1,110 @@
+﻿@model List<AD02_MantenimientosVehiculos.Models.Mantenimiento>
+@{
+    ViewData["Title"] = "Mantenimientos de Vehículos";
+    var estados = ViewBag.Estados as string[] ?? Array.Empty<string>();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Gestión de Mantenimientos de Vehículos</h2>
+        <a asp-action="Crear" class="btn btn-primary">+ Nuevo Mantenimiento</a>
+    </div>
+
+    @if (TempData["MensajeExito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["MensajeExito"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+
+    @if (TempData["MensajeError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["MensajeError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Placa</th>
+                    <th>Tipo de servicio</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Kilometraje</th>
+                    <th>Estado</th>
+                    <th>Observaciones</th>
+                    <th>Cambiar estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">
+                            No hay mantenimientos registrados.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.PlacaVehiculo</td>
+                            <td>@item.NombreTipoMantenimiento</td>
+                            <td>@item.Fecha.ToString("yyyy-MM-dd")</td>
+                            <td>@item.Hora.ToString(@"hh\:mm")</td>
+                            <td>@item.Kilometraje</td>
+                            <td>
+                                <span class="badge bg-secondary">@item.Estado</span>
+                            </td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Observaciones) ? "-" : item.Observaciones)</td>
+                            <td>
+                                <form asp-action="CambiarEstado" method="post" class="d-flex gap-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <select name="nuevoEstado" class="form-select form-select-sm">
+                                        @foreach (var estado in estados)
+                                        {
+                                            <option value="@estado" selected="@(item.Estado == estado)">@estado</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Guardar</button>
+                                </form>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+
+                                    <form asp-action="Eliminar" method="post" class="d-inline form-eliminar">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.form-eliminar').forEach(form => {
+            form.addEventListener('submit', function (e) {
+                const confirmado = confirm('¿Está seguro de que desea eliminar este mantenimiento?');
+                if (!confirmado) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}
